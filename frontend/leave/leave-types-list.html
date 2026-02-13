@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrangeHRM Leave Types Management - View and manage all leave types">
+  <title>Leave Types - OrangeHRM 2.5</title>
+  <link rel="stylesheet" href="css/leave-types.css">
+</head>
+<body>
+  <!-- Main Page Container -->
+  <div class="page-container">
+
+    <!-- Page Header Section -->
+    <header class="page-header">
+      <!-- Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#admin">Admin</a>
+          </li>
+          <li class="breadcrumb-separator" aria-hidden="true">›</li>
+          <li class="breadcrumb-item">
+            <a href="#leave">Leave</a>
+          </li>
+          <li class="breadcrumb-separator" aria-hidden="true">›</li>
+          <li class="breadcrumb-item active" aria-current="page">Leave Types</li>
+        </ol>
+      </nav>
+
+      <!-- Page Title and Primary Action -->
+      <div class="flex-between">
+        <h1 class="page-title">Leave Types</h1>
+        <a href="add-leave-type.html" class="btn btn-primary">
+          <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Add Leave Type
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content Card -->
+    <main>
+      <div class="card">
+
+        <!-- Filter and Search Bar -->
+        <div class="filter-bar">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              placeholder="Search leave types..."
+              aria-label="Search leave types"
+              id="searchInput"
+            >
+          </div>
+
+          <select class="form-select" aria-label="Filter by status" id="statusFilter" style="width: 200px;">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+
+        <!-- Leave Types Table -->
+        <div class="table-container">
+          <table class="table" role="table" aria-label="Leave types list">
+            <thead>
+              <tr>
+                <th scope="col" class="sortable" data-sort="name" role="columnheader" aria-sort="none">
+                  Leave Type
+                </th>
+                <th scope="col" class="sortable" data-sort="color" role="columnheader" aria-sort="none">
+                  Color
+                </th>
+                <th scope="col" class="sortable" data-sort="paid" role="columnheader" aria-sort="none">
+                  Type
+                </th>
+                <th scope="col" class="sortable" data-sort="entitled" role="columnheader" aria-sort="none">
+                  Employees Entitled
+                </th>
+                <th scope="col" class="sortable" data-sort="status" role="columnheader" aria-sort="none">
+                  Status
+                </th>
+                <th scope="col" class="text-right">
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody id="leaveTypesTableBody">
+              <!-- Sample Data Row 1: Annual Leave -->
+              <tr>
+                <td>
+                  <strong>Annual Leave</strong>
+                  <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem;">
+                    Standard paid annual leave entitlement
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="color-indicator" style="background-color: #3B82F6;" aria-label="Blue"></span>
+                    <span style="font-size: 0.75rem; color: var(--color-gray-600);">#3B82F6</span>
+                  </div>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-700);">Paid</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-900);">142</span>
+                </td>
+                <td>
+                  <span class="badge badge-success">Active</span>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: flex-end;">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Edit Annual Leave"
+                      title="Edit"
+                      onclick="window.location.href='edit-leave-type.html?id=1'"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Deactivate Annual Leave"
+                      title="Deactivate"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      aria-label="Delete Annual Leave"
+                      title="Delete"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Sample Data Row 2: Sick Leave -->
+              <tr>
+                <td>
+                  <strong>Sick Leave</strong>
+                  <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem;">
+                    Medical leave with documentation required
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="color-indicator" style="background-color: #EF4444;" aria-label="Red"></span>
+                    <span style="font-size: 0.75rem; color: var(--color-gray-600);">#EF4444</span>
+                  </div>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-700);">Paid</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-900);">142</span>
+                </td>
+                <td>
+                  <span class="badge badge-success">Active</span>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: flex-end;">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Edit Sick Leave"
+                      title="Edit"
+                      onclick="window.location.href='edit-leave-type.html?id=2'"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Deactivate Sick Leave"
+                      title="Deactivate"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      aria-label="Delete Sick Leave"
+                      title="Delete"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Sample Data Row 3: Travel Leave -->
+              <tr>
+                <td>
+                  <strong>Travel Leave</strong>
+                  <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem;">
+                    Leave for official business travel
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="color-indicator" style="background-color: #10B981;" aria-label="Green"></span>
+                    <span style="font-size: 0.75rem; color: var(--color-gray-600);">#10B981</span>
+                  </div>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-700);">Paid</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-900);">98</span>
+                </td>
+                <td>
+                  <span class="badge badge-success">Active</span>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: flex-end;">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Edit Travel Leave"
+                      title="Edit"
+                      onclick="window.location.href='edit-leave-type.html?id=3'"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Deactivate Travel Leave"
+                      title="Deactivate"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      aria-label="Delete Travel Leave"
+                      title="Delete"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Sample Data Row 4: Maternity Leave -->
+              <tr>
+                <td>
+                  <strong>Maternity Leave</strong>
+                  <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem;">
+                    Paid maternity leave for female employees
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="color-indicator" style="background-color: #EC4899;" aria-label="Pink"></span>
+                    <span style="font-size: 0.75rem; color: var(--color-gray-600);">#EC4899</span>
+                  </div>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-700);">Paid</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-900);">67</span>
+                </td>
+                <td>
+                  <span class="badge badge-success">Active</span>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: flex-end;">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Edit Maternity Leave"
+                      title="Edit"
+                      onclick="window.location.href='edit-leave-type.html?id=4'"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Deactivate Maternity Leave"
+                      title="Deactivate"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      aria-label="Delete Maternity Leave"
+                      title="Delete"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Sample Data Row 5: Unpaid Leave (Inactive) -->
+              <tr>
+                <td>
+                  <strong>Unpaid Leave</strong>
+                  <div style="font-size: 0.75rem; color: var(--color-gray-500); margin-top: 0.25rem;">
+                    Leave without pay for personal reasons
+                  </div>
+                </td>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span class="color-indicator" style="background-color: #6B7280;" aria-label="Gray"></span>
+                    <span style="font-size: 0.75rem; color: var(--color-gray-600);">#6B7280</span>
+                  </div>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-700);">Unpaid</span>
+                </td>
+                <td>
+                  <span style="font-size: 0.875rem; color: var(--color-gray-900);">142</span>
+                </td>
+                <td>
+                  <span class="badge badge-inactive">Inactive</span>
+                </td>
+                <td>
+                  <div class="action-buttons" style="justify-content: flex-end;">
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Edit Unpaid Leave"
+                      title="Edit"
+                      onclick="window.location.href='edit-leave-type.html?id=5'"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn"
+                      aria-label="Activate Unpaid Leave"
+                      title="Activate"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="action-btn danger"
+                      aria-label="Delete Unpaid Leave"
+                      title="Delete"
+                    >
+                      <svg class="action-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pagination-info">
+            Showing <strong>1-5</strong> of <strong>5</strong> leave types
+          </div>
+          <div class="pagination-controls">
+            <button class="pagination-btn" disabled aria-label="Previous page">
+              Previous
+            </button>
+            <button class="pagination-btn active" aria-label="Page 1" aria-current="page">
+              1
+            </button>
+            <button class="pagination-btn" disabled aria-label="Next page">
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript for Table Functionality -->
+  <script>
+    // Table sorting functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const sortableHeaders = document.querySelectorAll('.sortable');
+      const searchInput = document.getElementById('searchInput');
+      const statusFilter = document.getElementById('statusFilter');
+
+      // Add click handlers to sortable headers
+      sortableHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+          const currentSort = this.getAttribute('aria-sort');
+
+          // Remove sort from all headers
+          sortableHeaders.forEach(h => {
+            h.classList.remove('sorted-asc', 'sorted-desc');
+            h.setAttribute('aria-sort', 'none');
+          });
+
+          // Toggle sort direction
+          if (currentSort === 'none' || currentSort === 'descending') {
+            this.classList.add('sorted-asc');
+            this.setAttribute('aria-sort', 'ascending');
+          } else {
+            this.classList.add('sorted-desc');
+            this.setAttribute('aria-sort', 'descending');
+          }
+
+          // In a real application, this would trigger data sorting
+          console.log('Sorting by:', this.dataset.sort, this.getAttribute('aria-sort'));
+        });
+
+        // Keyboard navigation for sortable headers
+        header.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+
+        // Make headers keyboard accessible
+        header.setAttribute('tabindex', '0');
+      });
+
+      // Search functionality (placeholder)
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          const searchTerm = e.target.value.toLowerCase();
+          console.log('Searching for:', searchTerm);
+          // In a real application, this would filter the table rows
+        });
+      }
+
+      // Status filter functionality (placeholder)
+      if (statusFilter) {
+        statusFilter.addEventListener('change', function(e) {
+          const filterValue = e.target.value;
+          console.log('Filtering by status:', filterValue);
+          // In a real application, this would filter the table rows
+        });
+      }
+
+      // Delete confirmation
+      document.querySelectorAll('.action-btn.danger').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const leaveTypeName = this.closest('tr').querySelector('strong').textContent;
+          if (confirm(`Are you sure you want to delete "${leaveTypeName}"? This action cannot be undone.`)) {
+            console.log('Deleting leave type:', leaveTypeName);
+            // In a real application, this would send a delete request
+          }
+        });
+      });
+
+      // Deactivate/Activate handlers
+      document.querySelectorAll('.action-btn:not(.danger):not([title="Edit"])').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const leaveTypeName = this.closest('tr').querySelector('strong').textContent;
+          const action = this.getAttribute('aria-label').includes('Activate') ? 'activate' : 'deactivate';
+
+          if (confirm(`Are you sure you want to ${action} "${leaveTypeName}"?`)) {
+            console.log(`${action} leave type:`, leaveTypeName);
+            // In a real application, this would send an update request
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

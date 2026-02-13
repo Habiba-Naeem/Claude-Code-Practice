@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OrangeHRM Add Leave Type - Create a new leave type">
+  <title>Add Leave Type - OrangeHRM 2.5</title>
+  <link rel="stylesheet" href="css/leave-types.css">
+</head>
+<body>
+  <!-- Main Page Container -->
+  <div class="page-container">
+
+    <!-- Page Header Section -->
+    <header class="page-header">
+      <!-- Breadcrumb Navigation -->
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item">
+            <a href="#admin">Admin</a>
+          </li>
+          <li class="breadcrumb-separator" aria-hidden="true">›</li>
+          <li class="breadcrumb-item">
+            <a href="#leave">Leave</a>
+          </li>
+          <li class="breadcrumb-separator" aria-hidden="true">›</li>
+          <li class="breadcrumb-item">
+            <a href="leave-types-list.html">Leave Types</a>
+          </li>
+          <li class="breadcrumb-separator" aria-hidden="true">›</li>
+          <li class="breadcrumb-item active" aria-current="page">Add Leave Type</li>
+        </ol>
+      </nav>
+
+      <!-- Page Title -->
+      <h1 class="page-title">Add Leave Type</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Form Card -->
+      <div class="card">
+        <form class="form" id="addLeaveTypeForm" novalidate>
+
+          <!-- Section 1: Basic Information -->
+          <div class="card-body">
+            <section class="form-section">
+              <h2 class="form-section-title">Basic Information</h2>
+
+              <div class="form-grid form-grid-2col">
+                <!-- Leave Type Name -->
+                <div class="form-group">
+                  <label for="leaveTypeName" class="form-label">
+                    Leave Type Name <span class="required" aria-label="required">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="leaveTypeName"
+                    name="leaveTypeName"
+                    class="form-input"
+                    placeholder="e.g., Annual Leave"
+                    maxlength="50"
+                    required
+                    aria-required="true"
+                    aria-describedby="leaveTypeNameHelp leaveTypeNameError"
+                  >
+                  <span id="leaveTypeNameHelp" class="form-help">
+                    3-50 characters, alphanumeric with spaces
+                  </span>
+                  <span id="leaveTypeNameError" class="form-error hidden" role="alert">
+                    <svg class="form-error-icon" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="leaveTypeNameErrorText"></span>
+                  </span>
+                </div>
+
+                <!-- Color Code -->
+                <div class="form-group">
+                  <label for="colorCode" class="form-label">
+                    Color Code <span class="required" aria-label="required">*</span>
+                  </label>
+                  <div class="color-picker-wrapper">
+                    <input
+                      type="color"
+                      id="colorCode"
+                      name="colorCode"
+                      class="color-picker-input"
+                      value="#3B82F6"
+                      required
+                      aria-required="true"
+                      aria-describedby="colorCodeHelp"
+                    >
+                    <span id="colorCodeValue" class="color-picker-value">#3B82F6</span>
+                  </div>
+                  <span id="colorCodeHelp" class="form-help">
+                    Select a unique color for calendar display
+                  </span>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label for="description" class="form-label">
+                  Description
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  class="form-textarea"
+                  placeholder="Enter a brief description of this leave type"
+                  maxlength="250"
+                  rows="3"
+                  aria-describedby="descriptionHelp"
+                ></textarea>
+                <span id="descriptionHelp" class="form-help">
+                  Optional, maximum 250 characters. <span id="charCount">0/250</span>
+                </span>
+              </div>
+            </section>
+
+            <!-- Section 2: Leave Properties -->
+            <section class="form-section">
+              <h2 class="form-section-title">Leave Properties</h2>
+
+              <div class="form-grid form-grid-2col">
+                <!-- Is Paid -->
+                <div class="form-group">
+                  <label class="form-label">Leave Type</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="isPaid"
+                        name="isPaid"
+                        checked
+                        aria-describedby="isPaidHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="isPaid" class="toggle-label">Paid Leave</label>
+                  </div>
+                  <span id="isPaidHelp" class="form-help">
+                    Toggle on for paid leave, off for unpaid leave
+                  </span>
+                </div>
+
+                <!-- Requires Documentation -->
+                <div class="form-group">
+                  <label class="form-label">Documentation</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="requiresDocumentation"
+                        name="requiresDocumentation"
+                        aria-describedby="requiresDocumentationHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="requiresDocumentation" class="toggle-label">
+                      Requires Documentation
+                    </label>
+                  </div>
+                  <span id="requiresDocumentationHelp" class="form-help">
+                    Require employees to upload supporting documents
+                  </span>
+                </div>
+
+                <!-- Allow Half Day -->
+                <div class="form-group">
+                  <label class="form-label">Half-Day Leave</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="allowHalfDay"
+                        name="allowHalfDay"
+                        checked
+                        aria-describedby="allowHalfDayHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="allowHalfDay" class="toggle-label">
+                      Allow Half-Day Leave
+                    </label>
+                  </div>
+                  <span id="allowHalfDayHelp" class="form-help">
+                    Allow employees to request half-day leave
+                  </span>
+                </div>
+
+                <!-- Allow Carry Forward -->
+                <div class="form-group">
+                  <label class="form-label">Carry Forward</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="allowCarryForward"
+                        name="allowCarryForward"
+                        aria-describedby="allowCarryForwardHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="allowCarryForward" class="toggle-label">
+                      Allow Carry Forward
+                    </label>
+                  </div>
+                  <span id="allowCarryForwardHelp" class="form-help">
+                    Allow unused leave to be carried to next period
+                  </span>
+                </div>
+
+                <!-- Minimum Notice Period -->
+                <div class="form-group">
+                  <label for="minNoticeDays" class="form-label">
+                    Minimum Notice Period (Days)
+                  </label>
+                  <input
+                    type="number"
+                    id="minNoticeDays"
+                    name="minNoticeDays"
+                    class="form-input"
+                    min="0"
+                    max="90"
+                    value="0"
+                    aria-describedby="minNoticeDaysHelp minNoticeDaysError"
+                  >
+                  <span id="minNoticeDaysHelp" class="form-help">
+                    Number of days advance notice required (0-90)
+                  </span>
+                  <span id="minNoticeDaysError" class="form-error hidden" role="alert">
+                    <svg class="form-error-icon" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="minNoticeDaysErrorText"></span>
+                  </span>
+                </div>
+
+                <!-- Maximum Consecutive Days -->
+                <div class="form-group">
+                  <label for="maxConsecutiveDays" class="form-label">
+                    Maximum Consecutive Days
+                  </label>
+                  <input
+                    type="number"
+                    id="maxConsecutiveDays"
+                    name="maxConsecutiveDays"
+                    class="form-input"
+                    min="1"
+                    max="365"
+                    placeholder="e.g., 30"
+                    aria-describedby="maxConsecutiveDaysHelp maxConsecutiveDaysError"
+                  >
+                  <span id="maxConsecutiveDaysHelp" class="form-help">
+                    Maximum days allowed in a single request (1-365, optional)
+                  </span>
+                  <span id="maxConsecutiveDaysError" class="form-error hidden" role="alert">
+                    <svg class="form-error-icon" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="maxConsecutiveDaysErrorText"></span>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: Accrual Rules -->
+            <section class="form-section">
+              <h2 class="form-section-title">Accrual Rules</h2>
+
+              <div class="form-grid form-grid-2col">
+                <!-- Accrual Frequency -->
+                <div class="form-group">
+                  <label for="accrualFrequency" class="form-label">
+                    Accrual Frequency <span class="required" aria-label="required">*</span>
+                  </label>
+                  <select
+                    id="accrualFrequency"
+                    name="accrualFrequency"
+                    class="form-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="accrualFrequencyHelp"
+                  >
+                    <option value="">Select frequency</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="annually">Annually</option>
+                    <option value="fixed">Fixed (one-time grant)</option>
+                  </select>
+                  <span id="accrualFrequencyHelp" class="form-help">
+                    How often leave is accrued
+                  </span>
+                </div>
+
+                <!-- Accrual Amount -->
+                <div class="form-group">
+                  <label for="accrualAmount" class="form-label">
+                    Accrual Amount (Days) <span class="required" aria-label="required">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="accrualAmount"
+                    name="accrualAmount"
+                    class="form-input"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="e.g., 1.75"
+                    required
+                    aria-required="true"
+                    aria-describedby="accrualAmountHelp accrualAmountError"
+                  >
+                  <span id="accrualAmountHelp" class="form-help">
+                    Number of days accrued per period
+                  </span>
+                  <span id="accrualAmountError" class="form-error hidden" role="alert">
+                    <svg class="form-error-icon" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="accrualAmountErrorText"></span>
+                  </span>
+                </div>
+
+                <!-- Maximum Accrual Cap -->
+                <div class="form-group">
+                  <label for="maxAccrualCap" class="form-label">
+                    Maximum Accrual Cap (Days)
+                  </label>
+                  <input
+                    type="number"
+                    id="maxAccrualCap"
+                    name="maxAccrualCap"
+                    class="form-input"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="e.g., 60"
+                    aria-describedby="maxAccrualCapHelp maxAccrualCapError"
+                  >
+                  <span id="maxAccrualCapHelp" class="form-help">
+                    Maximum days that can accumulate (optional)
+                  </span>
+                  <span id="maxAccrualCapError" class="form-error hidden" role="alert">
+                    <svg class="form-error-icon" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <span id="maxAccrualCapErrorText"></span>
+                  </span>
+                </div>
+
+                <!-- Accrual Start Date -->
+                <div class="form-group">
+                  <label for="accrualStartDate" class="form-label">
+                    Accrual Start Date <span class="required" aria-label="required">*</span>
+                  </label>
+                  <select
+                    id="accrualStartDate"
+                    name="accrualStartDate"
+                    class="form-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="accrualStartDateHelp"
+                  >
+                    <option value="">Select start date</option>
+                    <option value="joining">Employee Joining Date</option>
+                    <option value="calendar">Calendar Year Start (Jan 1)</option>
+                    <option value="fiscal">Fiscal Year Start</option>
+                  </select>
+                  <span id="accrualStartDateHelp" class="form-help">
+                    When accrual begins for employees
+                  </span>
+                </div>
+              </div>
+
+              <!-- Pro-rated for New Joiners -->
+              <div class="form-group">
+                <label class="form-label">Pro-rated Calculation</label>
+                <div class="toggle-wrapper">
+                  <label class="toggle">
+                    <input
+                      type="checkbox"
+                      id="proratedNewJoiners"
+                      name="proratedNewJoiners"
+                      checked
+                      aria-describedby="proratedNewJoinersHelp"
+                    >
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <label for="proratedNewJoiners" class="toggle-label">
+                    Pro-rate for New Joiners
+                  </label>
+                </div>
+                <span id="proratedNewJoinersHelp" class="form-help">
+                  Calculate partial entitlement for employees joining mid-period
+                </span>
+              </div>
+            </section>
+
+            <!-- Section 4: Approval Workflow -->
+            <section class="form-section">
+              <h2 class="form-section-title">Approval Workflow</h2>
+
+              <div class="form-grid form-grid-2col">
+                <!-- Approval Levels -->
+                <div class="form-group">
+                  <label for="approvalLevels" class="form-label">
+                    Approval Levels <span class="required" aria-label="required">*</span>
+                  </label>
+                  <select
+                    id="approvalLevels"
+                    name="approvalLevels"
+                    class="form-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="approvalLevelsHelp"
+                  >
+                    <option value="1">Single-level (Supervisor only)</option>
+                    <option value="2">Two-level (Supervisor + Manager)</option>
+                    <option value="3">Three-level (Supervisor + Manager + HR)</option>
+                  </select>
+                  <span id="approvalLevelsHelp" class="form-help">
+                    Number of approval stages required
+                  </span>
+                </div>
+
+                <!-- Auto-approve -->
+                <div class="form-group">
+                  <label class="form-label">Auto-Approval</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="autoApprove"
+                        name="autoApprove"
+                        aria-describedby="autoApproveHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="autoApprove" class="toggle-label">
+                      Enable Auto-Approval
+                    </label>
+                  </div>
+                  <span id="autoApproveHelp" class="form-help">
+                    Automatically approve if sufficient balance exists
+                  </span>
+                </div>
+
+                <!-- Requires Covering Officer -->
+                <div class="form-group">
+                  <label class="form-label">Covering Officer</label>
+                  <div class="toggle-wrapper">
+                    <label class="toggle">
+                      <input
+                        type="checkbox"
+                        id="requiresCoveringOfficer"
+                        name="requiresCoveringOfficer"
+                        aria-describedby="requiresCoveringOfficerHelp"
+                      >
+                      <span class="toggle-slider"></span>
+                    </label>
+                    <label for="requiresCoveringOfficer" class="toggle-label">
+                      Require Covering Officer
+                    </label>
+                  </div>
+                  <span id="requiresCoveringOfficerHelp" class="form-help">
+                    Employee must assign someone to cover their duties
+                  </span>
+                </div>
+
+                <!-- Escalation Days -->
+                <div class="form-group">
+                  <label for="escalationDays" class="form-label">
+                    Escalation Period (Days)
+                  </label>
+                  <input
+                    type="number"
+                    id="escalationDays"
+                    name="escalationDays"
+                    class="form-input"
+                    min="1"
+                    max="30"
+                    placeholder="e.g., 3"
+                    aria-describedby="escalationDaysHelp"
+                  >
+                  <span id="escalationDaysHelp" class="form-help">
+                    Auto-escalate if not approved within this period (optional)
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="window.location.href='leave-types-list.html'">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <svg class="btn-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                Save Leave Type
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Form Validation and Interaction JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('addLeaveTypeForm');
+
+      // Color picker value display
+      const colorCodeInput = document.getElementById('colorCode');
+      const colorCodeValue = document.getElementById('colorCodeValue');
+
+      if (colorCodeInput && colorCodeValue) {
+        colorCodeInput.addEventListener('input', function() {
+          colorCodeValue.textContent = this.value.toUpperCase();
+        });
+      }
+
+      // Character counter for description
+      const descriptionTextarea = document.getElementById('description');
+      const charCount = document.getElementById('charCount');
+
+      if (descriptionTextarea && charCount) {
+        descriptionTextarea.addEventListener('input', function() {
+          const length = this.value.length;
+          charCount.textContent = `${length}/250`;
+        });
+      }
+
+      // Form validation functions
+      function validateLeaveTypeName() {
+        const input = document.getElementById('leaveTypeName');
+        const errorSpan = document.getElementById('leaveTypeNameError');
+        const errorText = document.getElementById('leaveTypeNameErrorText');
+        const value = input.value.trim();
+
+        if (value.length === 0) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Leave type name is required';
+          return false;
+        } else if (value.length < 3) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Leave type name must be at least 3 characters';
+          return false;
+        } else if (value.length > 50) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Leave type name must not exceed 50 characters';
+          return false;
+        } else if (!/^[a-zA-Z0-9\s]+$/.test(value)) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Only alphanumeric characters and spaces are allowed';
+          return false;
+        }
+
+        input.classList.remove('error');
+        errorSpan.classList.add('hidden');
+        return true;
+      }
+
+      function validateMinNoticeDays() {
+        const input = document.getElementById('minNoticeDays');
+        const errorSpan = document.getElementById('minNoticeDaysError');
+        const errorText = document.getElementById('minNoticeDaysErrorText');
+        const value = parseInt(input.value);
+
+        if (input.value && (isNaN(value) || value < 0 || value > 90)) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Value must be between 0 and 90';
+          return false;
+        }
+
+        input.classList.remove('error');
+        errorSpan.classList.add('hidden');
+        return true;
+      }
+
+      function validateMaxConsecutiveDays() {
+        const input = document.getElementById('maxConsecutiveDays');
+        const errorSpan = document.getElementById('maxConsecutiveDaysError');
+        const errorText = document.getElementById('maxConsecutiveDaysErrorText');
+        const value = parseInt(input.value);
+
+        if (input.value && (isNaN(value) || value < 1 || value > 365)) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Value must be between 1 and 365';
+          return false;
+        }
+
+        input.classList.remove('error');
+        errorSpan.classList.add('hidden');
+        return true;
+      }
+
+      function validateAccrualAmount() {
+        const input = document.getElementById('accrualAmount');
+        const errorSpan = document.getElementById('accrualAmountError');
+        const errorText = document.getElementById('accrualAmountErrorText');
+        const value = parseFloat(input.value);
+
+        if (!input.value || value <= 0) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Accrual amount must be greater than 0';
+          return false;
+        }
+
+        input.classList.remove('error');
+        errorSpan.classList.add('hidden');
+        return true;
+      }
+
+      function validateMaxAccrualCap() {
+        const input = document.getElementById('maxAccrualCap');
+        const errorSpan = document.getElementById('maxAccrualCapError');
+        const errorText = document.getElementById('maxAccrualCapErrorText');
+        const value = parseFloat(input.value);
+
+        if (input.value && value <= 0) {
+          input.classList.add('error');
+          errorSpan.classList.remove('hidden');
+          errorText.textContent = 'Maximum accrual cap must be greater than 0';
+          return false;
+        }
+
+        input.classList.remove('error');
+        errorSpan.classList.add('hidden');
+        return true;
+      }
+
+      // Attach blur event listeners for real-time validation
+      document.getElementById('leaveTypeName').addEventListener('blur', validateLeaveTypeName);
+      document.getElementById('minNoticeDays').addEventListener('blur', validateMinNoticeDays);
+      document.getElementById('maxConsecutiveDays').addEventListener('blur', validateMaxConsecutiveDays);
+      document.getElementById('accrualAmount').addEventListener('blur', validateAccrualAmount);
+      document.getElementById('maxAccrualCap').addEventListener('blur', validateMaxAccrualCap);
+
+      // Form submission
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Run all validations
+        const isNameValid = validateLeaveTypeName();
+        const isMinNoticeDaysValid = validateMinNoticeDays();
+        const isMaxConsecutiveDaysValid = validateMaxConsecutiveDays();
+        const isAccrualAmountValid = validateAccrualAmount();
+        const isMaxAccrualCapValid = validateMaxAccrualCap();
+
+        // Check required dropdowns
+        const accrualFrequency = document.getElementById('accrualFrequency').value;
+        const accrualStartDate = document.getElementById('accrualStartDate').value;
+
+        if (!accrualFrequency) {
+          document.getElementById('accrualFrequency').classList.add('error');
+        } else {
+          document.getElementById('accrualFrequency').classList.remove('error');
+        }
+
+        if (!accrualStartDate) {
+          document.getElementById('accrualStartDate').classList.add('error');
+        } else {
+          document.getElementById('accrualStartDate').classList.remove('error');
+        }
+
+        // If all validations pass
+        if (isNameValid && isMinNoticeDaysValid && isMaxConsecutiveDaysValid &&
+            isAccrualAmountValid && isMaxAccrualCapValid && accrualFrequency && accrualStartDate) {
+
+          // Collect form data
+          const formData = {
+            leaveTypeName: document.getElementById('leaveTypeName').value,
+            colorCode: document.getElementById('colorCode').value,
+            description: document.getElementById('description').value,
+            isPaid: document.getElementById('isPaid').checked,
+            requiresDocumentation: document.getElementById('requiresDocumentation').checked,
+            allowHalfDay: document.getElementById('allowHalfDay').checked,
+            allowCarryForward: document.getElementById('allowCarryForward').checked,
+            minNoticeDays: document.getElementById('minNoticeDays').value || 0,
+            maxConsecutiveDays: document.getElementById('maxConsecutiveDays').value || null,
+            accrualFrequency: accrualFrequency,
+            accrualAmount: document.getElementById('accrualAmount').value,
+            maxAccrualCap: document.getElementById('maxAccrualCap').value || null,
+            accrualStartDate: accrualStartDate,
+            proratedNewJoiners: document.getElementById('proratedNewJoiners').checked,
+            approvalLevels: document.getElementById('approvalLevels').value,
+            autoApprove: document.getElementById('autoApprove').checked,
+            requiresCoveringOfficer: document.getElementById('requiresCoveringOfficer').checked,
+            escalationDays: document.getElementById('escalationDays').value || null
+          };
+
+          console.log('Form submitted successfully!', formData);
+
+          // In a real application, this would send data to the server
+          // For now, show success message and redirect
+          alert('Leave type created successfully!');
+          window.location.href = 'leave-types-list.html';
+        } else {
+          // Scroll to first error
+          const firstError = document.querySelector('.form-input.error, .form-select.error');
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstError.focus();
+          }
+        }
+      });
+
+      // Remove error styling when user starts typing
+      const allInputs = form.querySelectorAll('input, select, textarea');
+      allInputs.forEach(input => {
+        input.addEventListener('input', function() {
+          this.classList.remove('error');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
